@@ -1,0 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════
+   CAVISTA Smart EMR · Blue & White Professional Theme
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 14% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 7%;
+
+    /* Primary — same #2563EB used on homepage */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 221 83% 46%;
+
+    /* Secondary */
+    --secondary: 0 0% 97%;
+    --secondary-foreground: 220 14% 7%;
+    --secondary-hover: 0 0% 94%;
+
+    --muted: 0 0% 97%;
+    --muted-foreground: 220 9% 44%;
+
+    --accent: 0 0% 97%;
+    --accent-foreground: 220 14% 7%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;   /* #E5E7EB */
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+
+    /* Status */
+    --status-pending: 38 92% 50%;
+    --status-running: 221 83% 53%;
+    --status-completed: 142 72% 42%;
+    --status-error: 0 72% 51%;
+    --status-verified: 142 72% 42%;
+    --status-blockchain: 221 83% 53%;
+
+    --radius: 0.625rem;
+    --transition-smooth: all 0.15s ease-out;
+
+    /* Sidebar — matches dashboard white sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 9% 44%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 97%;
+    --sidebar-accent-foreground: 220 14% 7%;
+    --sidebar-border: 220 13% 95%;
+    --sidebar-ring: 221 83% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 14px;
+  }
+}
+
+/* ═══ Component Styles ═══ */
+@layer components {
+
+  /* ── Glass — white card style matching homepage ── */
+  .glass {
+    background: #ffffff;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .glass-card {
+    background: #fff;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .glass-card:hover {
+    border-color: #D1D5DB;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+
+  /* ── Sidebar ── */
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+    color: #6B7280;
+  }
+
+  .sidebar-nav-item:hover {
+    background: #F9FAFB;
+    color: #111827;
+  }
+
+  .sidebar-nav-item.active {
+    background: rgba(37,99,235,0.07);
+    color: #2563EB;
+    font-weight: 600;
+  }
+
+  /* ── Timeline ── */
+  .timeline-line {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: hsl(var(--border));
+  }
+
+  .timeline-event {
+    position: relative;
+    padding-left: 52px;
+    padding-bottom: 1.75rem;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid hsl(221 83% 53%);
+    background: #fff;
+    z-index: 1;
+    transition: var(--transition-smooth);
+  }
+
+  .timeline-dot.verified {
+    background: hsl(142 72% 42%);
+    border-color: hsl(142 72% 42%);
+  }
+
+  .timeline-dot.pending {
+    border-color: hsl(38 92% 50%);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  .timeline-dot.ai {
+    border-color: hsl(262 60% 55%);
+    background: hsl(262 60% 55% / 0.15);
+  }
+
+  /* ── Status Badges ── */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .status-pending {
+    background: hsl(38 92% 50% / 0.1);
+    color: hsl(38 80% 40%);
+    border: 1px solid hsl(38 92% 50% / 0.2);
+  }
+
+  .status-completed {
+    background: hsl(142 72% 42% / 0.1);
+    color: hsl(142 72% 35%);
+    border: 1px solid hsl(142 72% 42% / 0.2);
+  }
+
+  .status-running {
+    background: hsl(221 83% 53% / 0.1);
+    color: hsl(221 83% 53%);
+    border: 1px solid hsl(221 83% 53% / 0.2);
+  }
+
+  .status-verified {
+    background: hsl(142 72% 42% / 0.1);
+    color: hsl(142 72% 35%);
+    border: 1px solid hsl(142 72% 42% / 0.2);
+  }
+
+  .status-blockchain {
+    background: hsl(221 83% 53% / 0.06);
+    color: hsl(221 83% 53%);
+    border: 1px solid hsl(221 83% 53% / 0.15);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Stat Cards ── */
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl p-5 bg-white;
+    border: 1px solid hsl(var(--border));
+    transition: var(--transition-smooth);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  .stat-card:hover {
+    border-color: hsl(0 0% 85%);
+    box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.05);
+    transform: translateY(-1px);
+  }
+
+  /* ── Recording pulse ── */
+  .recording-pulse {
+    @apply relative;
+  }
+
+  .recording-pulse::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: hsl(0 72% 51% / 0.3);
+    animation: recording-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* ── Blockchain hash display ── */
+  .hash-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: hsl(215 16% 47%);
+    background: hsl(215 20% 96%);
+    border: 1px solid hsl(214 20% 90%);
+    border-radius: 6px;
+    padding: 3px 8px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+
+  .hash-display:hover {
+    background: hsl(221 83% 53% / 0.06);
+    color: hsl(221 83% 53%);
+    border-color: hsl(221 83% 53% / 0.2);
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(215 20% 97%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(215 16% 82%);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 16% 70%);
+  }
+}
+
+/* ═══ Animations ═══ */
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(38 92% 50% / 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px hsl(38 92% 50% / 0);
+  }
+}
+
+@keyframes recording-pulse {
+
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out forwards;
+}
+
+.animate-float-up {
+  animation: float-up 0.45s ease-out forwards;
+}
